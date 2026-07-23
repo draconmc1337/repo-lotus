@@ -1,0 +1,34 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "hello"
+pkgver  = "2.12.1"
+pkgrel  = "1"
+pkgdesc = "The GNU Hello package"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+sources = (
+    "https://ftp.gnu.org/gnu/hello/hello-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:8d99142afd92576f30b0cd7cb42a8dc6809998bc5d607d88761f512e26c7db20"
+)
+
+build() {
+    cd "$srcdir"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "$srcdir"
+    make check
+}
+
+package() {
+    cd "$srcdir"
+    make DESTDIR="$pkgdir" install
+}

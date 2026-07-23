@@ -1,0 +1,28 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "btop"
+pkgver  = "1.4.7"
+pkgrel  = "1"
+pkgdesc = "Resource monitor for CPU, memory, disks, network, and processes"
+license = "Apache-2.0"
+pkgtype = "source"
+
+sources = (
+    "https://github.com/aristocratos/btop/archive/refs/tags/v${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:933de2e4d1b2211a638be463eb6e8616891bfba73aef5d38060bd8319baeefc6"
+)
+
+build() {
+    cd "$srcdir"
+    make GPU_SUPPORT=false
+}
+
+package() {
+    cd "$srcdir"
+    make DESTDIR="$pkgdir" PREFIX=/usr GPU_SUPPORT=false install
+}

@@ -1,0 +1,39 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "htop"
+pkgver  = "3.5.2"
+pkgrel  = "1"
+pkgdesc = "Interactive process viewer"
+license = "GPL-2.0-or-later"
+pkgtype = "source"
+
+depends = ("ncurses")
+
+sources = (
+    "https://github.com/htop-dev/htop/releases/download/${pkgver}/htop-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:225128e697c4a8c8a878fd0078c965ff8bd5fb24913bfc8473b8edbd50f843f8"
+)
+
+build() {
+    cd "$srcdir"
+    ./configure \
+        --prefix=/usr \
+        --sysconfdir=/etc \
+        --enable-unicode \
+        --disable-sensors \
+        --disable-capabilities \
+        --disable-delayacct \
+        --disable-hwloc \
+        --disable-pcp
+    make
+}
+
+package() {
+    cd "$srcdir"
+    make DESTDIR="$pkgdir" install
+}

@@ -1,0 +1,49 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "hello"
+pkgver  = "2.12.1"
+pkgrel  = "1"
+pkgdesc = "The GNU Hello package"
+license = "GPL-3.0"
+
+pkgtype     = "source"          # "source" (default) | "binary"
+depends     = ("musl" "busybox")
+makedepends = ("gcc" "make")
+recommends  = ("man-pages")
+conflicts   = ("hello-bin")
+provides    = ("virtual-hello")
+replaces    = ("hello-old")
+groups      = ("gnu-utils")
+backup      = ("etc/hello.conf")
+
+sources = (
+    "https://ftp.gnu.org/gnu/hello/hello-2.12.1.tar.gz"
+    "hello-fix-musl.patch"
+)
+
+checksums = (
+    "sha256:8d99142afd92576f30b0cd7cb42a8dc6809998bc5d607d88761f512e26c7db20"
+    "SKIP"
+)
+
+build() {
+    cd "hello-${pkgver}"
+    patch -p1 < ../hello-fix-musl.patch
+    ./configure --prefix=/usr
+    make
+}
+
+
+check() {
+    cd "hello-${pkgver}"
+    make check
+}
+
+package() {
+    cd "hello-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}
+
+
