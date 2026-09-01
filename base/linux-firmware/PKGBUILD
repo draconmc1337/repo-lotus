@@ -1,0 +1,20 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "linux-firmware"
+pkgver  = "20250604"
+pkgrel  = "1"
+pkgdesc = "Binary firmware blobs required by Linux kernel drivers"
+license = "GPL-2.0-or-later AND MIT AND various-permissive"
+pkgtype = "binary"
+
+depends = ("linux")
+
+sources = (
+    "linux-firmware-${pkgver}.lpkg"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)

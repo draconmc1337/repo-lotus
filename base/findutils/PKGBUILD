@@ -1,0 +1,40 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "findutils"
+pkgver  = "4.10.0"
+pkgrel  = "1"
+pkgdesc = "GNU find, locate, and xargs utilities for searching the filesystem"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake")
+groups      = ("toolchain")
+
+sources = (
+    "https://ftp.gnu.org/gnu/findutils/findutils-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "findutils-${pkgver}"
+    ./configure --prefix=/usr \
+                --localstatedir=/var/lib/locate \
+                --libexecdir=/usr/lib
+    make
+}
+
+check() {
+    cd "findutils-${pkgver}"
+    make check
+}
+
+package() {
+    cd "findutils-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

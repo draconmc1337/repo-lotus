@@ -1,0 +1,41 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "flex"
+pkgver  = "2.6.4"
+pkgrel  = "1"
+pkgdesc = "Fast lexical analyzer generator, compatible with lex"
+license = "BSD-2-Clause"
+pkgtype = "source"
+
+depends     = ("musl" "bash" "m4")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake" "bison")
+groups      = ("build-tools")
+
+sources = (
+    "https://github.com/westes/flex/releases/download/v${pkgver}/flex-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "flex-${pkgver}"
+    ./configure --prefix=/usr    \
+                --disable-nls    \
+                --docdir=/usr/share/doc/flex-${pkgver}
+    make
+}
+
+check() {
+    cd "flex-${pkgver}"
+    make check
+}
+
+package() {
+    cd "flex-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    ln -s flex "$pkgdir/usr/bin/lex"
+}

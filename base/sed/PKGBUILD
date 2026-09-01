@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "sed"
+pkgver  = "4.9"
+pkgrel  = "1"
+pkgdesc = "GNU stream editor for filtering and transforming text"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "acl" "attr")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake")
+groups      = ("toolchain")
+
+sources = (
+    "https://ftp.gnu.org/gnu/sed/sed-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "sed-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "sed-${pkgver}"
+    make check
+}
+
+package() {
+    cd "sed-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

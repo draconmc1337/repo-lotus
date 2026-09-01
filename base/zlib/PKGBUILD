@@ -1,0 +1,39 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "zlib"
+pkgver  = "1.3.2"
+pkgrel  = "1"
+pkgdesc = "Compression library implementing the deflate method used by gzip"
+license = "Zlib"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("toolchain")
+
+sources = (
+    "https://zlib.net/fossils/zlib-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "zlib-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "zlib-${pkgver}"
+    make check
+}
+
+package() {
+    cd "zlib-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    rm -f "$pkgdir/usr/lib/libz.a"
+}

@@ -1,0 +1,51 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "gcc"
+pkgver  = "16.2.0"
+pkgrel  = "1"
+pkgdesc = "GNU Compiler Collection: C, C++ and frontends"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "binutils" "zlib" "mpfr" "mpc")
+makedepends = ("gcc" "make" "binutils" "linux" "texinfo")
+groups      = ("toolchain")
+
+sources = (
+    "https://sourceware.org/pub/gcc/releases/gcc-${pkgver}/gcc-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "gcc-${pkgver}"
+    mkdir -p build && cd build
+    ../configure --prefix=/usr            \
+                 --disable-multilib       \
+                 --with-system-zlib       \
+                 --enable-default-pie      \
+                 --enable-default-ssp     \
+                 --enable-languages=c,c++ \
+                 --enable-shared          \
+                 --enable-threads=posix   \
+                 --enable-cxx-flags='-fno-exceptions -fno-rtti' \
+                 --disable-nls            \
+                 --disable-libsanitizer
+    make
+}
+
+check() {
+    cd "gcc-${pkgver}/build"
+    make -k check
+}
+
+package() {
+    cd "gcc-${pkgver}/build"
+    make DESTDIR="$pkgdir" install
+    ln -s gcc "$pkgdir/usr/bin/cc"
+    ln -s g++ "$pkgdir/usr/bin/c++"
+}

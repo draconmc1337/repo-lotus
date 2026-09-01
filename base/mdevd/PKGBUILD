@@ -1,0 +1,33 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "mdevd"
+pkgver  = "0.1.6.2"
+pkgrel  = "1"
+pkgdesc = "mdev-compatible device manager, small alternative to mdev"
+license = "ISC"
+pkgtype = "source"
+
+depends     = ("musl" "skalibs")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("init")
+
+sources = (
+    "https://skarnet.com/software/mdevd/mdevd-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "mdevd-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+package() {
+    cd "mdevd-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

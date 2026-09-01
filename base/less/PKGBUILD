@@ -1,0 +1,33 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "less"
+pkgver  = "668"
+pkgrel  = "1"
+pkgdesc = "Pager program for terminals, similar to more or pg"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "ncurses" "pcre2")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("toolchain")
+
+sources = (
+    "https://www.greenwoodsoftware.com/less/less-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "less-${pkgver}"
+    ./configure --prefix=/usr --sysconfdir=/etc
+    make
+}
+
+package() {
+    cd "less-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

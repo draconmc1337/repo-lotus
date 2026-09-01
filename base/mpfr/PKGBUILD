@@ -1,0 +1,40 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "mpfr"
+pkgver  = "4.2.2"
+pkgrel  = "1"
+pkgdesc = "Multiple-precision floating-point library used by GCC"
+license = "LGPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "gmp")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("toolchain")
+
+sources = (
+    "https://www.mpfr.org/mpfr-${pkgver}/mpfr-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "mpfr-${pkgver}"
+    ./configure --prefix=/usr        \
+                --disable-static     \
+                --enable-thread-safe
+    make
+}
+
+check() {
+    cd "mpfr-${pkgver}"
+    make check
+}
+
+package() {
+    cd "mpfr-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

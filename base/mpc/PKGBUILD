@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "mpc"
+pkgver  = "1.3.1"
+pkgrel  = "1"
+pkgdesc = "Library for arbitrary-precision complex arithmetic, used by GCC"
+license = "LGPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "mpfr" "gmp")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("toolchain")
+
+sources = (
+    "https://ftp.gnu.org/gnu/mpc/mpc-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "mpc-${pkgver}"
+    ./configure --prefix=/usr --disable-static
+    make
+}
+
+check() {
+    cd "mpc-${pkgver}"
+    make check
+}
+
+package() {
+    cd "mpc-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

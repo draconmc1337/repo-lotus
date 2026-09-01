@@ -1,0 +1,43 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "util-linux"
+pkgver  = "2.41"
+pkgrel  = "1"
+pkgdesc = "System utilities: fdisk, mount, blkid, lsblk, login and others"
+license = "GPL-2.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "ncurses" "zlib" "libcap-ng" "sqlite")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake" "pkgconf")
+groups      = ("toolchain")
+
+backup = ("etc/pam.d/login" "etc/pam.d/su" "etc/pam.d/chfn" "etc/pam.d/chsh")
+
+sources = (
+    "https://www.kernel.org/pub/linux/utils/util-linux/v${pkgver%%.*}/util-linux-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "util-linux-${pkgver}"
+    ./configure --prefix=/usr                         \
+                --libdir=/usr/lib                     \
+                --runstatedir=/run                    \
+                --enable-usrdirs                      \
+                --enable-write                        \
+                --without-python
+    make
+}
+
+package() {
+    cd "util-linux-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    rm -f "$pkgdir/usr/bin/hexdump" "$pkgdir/usr/share/man/man1/hexdump.1"
+    rm -f "$pkgdir/usr/bin/setterm" "$pkgdir/usr/share/man/man1/setterm.1"
+    rm -rf "$pkgdir/usr/lib/python3"* 2>/dev/null || true
+}

@@ -1,0 +1,37 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "musl"
+pkgver  = "1.2.6"
+pkgrel  = "1"
+pkgdesc = "Musl libc, an implementation of the standard C library for Linux"
+license = "MIT"
+pkgtype = "source"
+
+makedepends = ("gcc" "make" "binutils" "linux")
+groups      = ("toolchain")
+
+sources = (
+    "https://musl.libc.org/releases/musl-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "musl-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "musl-${pkgver}"
+    make check
+}
+
+package() {
+    cd "musl-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

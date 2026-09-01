@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "libtool"
+pkgver  = "2.5.4"
+pkgrel  = "1"
+pkgdesc = "GNU libtool: a generic library support script"
+license = "GPL-2.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "autoconf" "automake" "bash")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake" "help2man")
+groups      = ("build-tools")
+
+sources = (
+    "https://ftp.gnu.org/gnu/libtool/libtool-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "libtool-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "libtool-${pkgver}"
+    make check
+}
+
+package() {
+    cd "libtool-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

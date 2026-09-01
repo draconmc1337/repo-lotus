@@ -1,0 +1,37 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "lotus-base"
+pkgver  = "0.1.0"
+pkgrel  = "1"
+pkgdesc = "Lotus Linux base layout package: provides the standard FHS directory skeleton"
+license = "MIT"
+pkgtype = "source"
+
+package() {
+    for d in \
+        bin sbin lib                  \
+        usr/bin usr/sbin usr/lib      \
+        usr/include usr/share         \
+        usr/share/man usr/share/doc   \
+        usr/share/info usr/share/locale \
+        usr/src                        \
+        etc                            \
+        var                            \
+        var/cache var/lib var/log var/spool \
+        var/run                        \
+        run                            \
+        tmp                            \
+        home root                      \
+        opt srv mnt media; do
+        mkdir -p "$pkgdir/$d"
+        chmod 0755 "$pkgdir/$d"
+    done
+    mkdir -p "$pkgdir/proc" "$pkgdir/sys" "$pkgdir/dev"
+    chmod 1777 "$pkgdir/tmp"
+    mkdir -p "$pkgdir/var/tmp"
+    chmod 1777 "$pkgdir/var/tmp"
+    chmod 0700 "$pkgdir/root"
+    install -Dm644 /dev/null "$pkgdir/etc/os-release"
+}

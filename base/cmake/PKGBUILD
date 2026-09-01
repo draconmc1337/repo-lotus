@@ -1,0 +1,40 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "cmake"
+pkgver  = "4.0.3"
+pkgrel  = "1"
+pkgdesc = "Cross-platform, open-source build system generator"
+license = "BSD-3-Clause"
+pkgtype = "source"
+
+depends     = ("musl" "ncurses" "zlib" "curl" "libarchive" "libuv" "rhash")
+makedepends = ("gcc" "g++" "make" "binutils" "autoconf" "automake" "libtool" "pkgconf")
+groups      = ("build-tools")
+
+sources = (
+    "https://cmake.org/files/v${pkgver%%.*}/cmake-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "cmake-${pkgver}"
+    ./configure --prefix=/usr     \
+                --mandir=/usr/share/man \
+                --no-system-jsoncpp \
+                --no-system-librhash \
+                --no-system-libarchive \
+                --no-system-libuv \
+                --system-curl \
+                --system-zlib
+    make
+}
+
+package() {
+    cd "cmake-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

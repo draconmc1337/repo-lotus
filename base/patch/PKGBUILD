@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "patch"
+pkgver  = "2.8"
+pkgrel  = "1"
+pkgdesc = "GNU patch: apply a diff to an original file"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "attr" "acl")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake")
+groups      = ("toolchain")
+
+sources = (
+    "https://ftp.gnu.org/gnu/patch/patch-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "patch-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "patch-${pkgver}"
+    make check
+}
+
+package() {
+    cd "patch-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

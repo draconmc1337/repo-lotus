@@ -1,0 +1,43 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "perl"
+pkgver  = "5.40.2"
+pkgrel  = "1"
+pkgdesc = "Highly capable, feature-rich programming language used as a build tool"
+license = "Artistic-1.0-or-later OR GPL-1.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "db" "gdbm")
+makedepends = ("gcc" "g++" "make" "binutils" "bash")
+groups      = ("toolchain")
+
+sources = (
+    "https://www.cpan.org/src/5.0/perl-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "perl-${pkgver}"
+    ./configure.gnu --prefix=/usr                  \
+                    -Dman1dir=/usr/share/man/man1   \
+                    -Dman3dir=/usr/share/man/man3   \
+                    -Dpager="/usr/bin/less -isR"    \
+                    -Duseshrplib                     \
+                    -Dusethreads
+    make
+}
+
+check() {
+    cd "perl-${pkgver}"
+    make test
+}
+
+package() {
+    cd "perl-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

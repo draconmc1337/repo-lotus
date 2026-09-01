@@ -1,0 +1,40 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "bison"
+pkgver  = "3.8.2"
+pkgrel  = "1"
+pkgdesc = "GNU parser generator compatible with yacc"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils" "gettext" "perl")
+groups      = ("build-tools")
+
+sources = (
+    "https://ftp.gnu.org/gnu/bison/bison-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "bison-${pkgver}"
+    ./configure --prefix=/usr \
+                --disable-nls \
+                --docdir=/usr/share/doc/bison-${pkgver}
+    make
+}
+
+check() {
+    cd "bison-${pkgver}"
+    make check
+}
+
+package() {
+    cd "bison-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

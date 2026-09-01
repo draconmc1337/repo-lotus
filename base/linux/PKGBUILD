@@ -1,0 +1,36 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "linux"
+pkgver  = "7.0.10"
+pkgrel  = "1"
+pkgdesc = "Linux kernel headers and build (Lotus base kernel)"
+license = "GPL-2.0-only"
+pkgtype = "source"
+
+makedepends = ("gcc" "make" "binutils" "bc" "perl")
+groups      = ("toolchain")
+
+sources = (
+    "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "linux-${pkgver}"
+    make headers
+    make -j"$(nproc)"
+}
+
+package() {
+    cd "linux-${pkgver}"
+    make INSTALL_HDR_PATH="$pkgdir/usr" headers_install
+    mkdir -p "$pkgdir/boot"
+    cp arch/x86/boot/bzImage "$pkgdir/boot/vmlinuz-${pkgname}-${pkgver}" 2>/dev/null || true
+    cp System.map "$pkgdir/boot/System.map-${pkgver}" 2>/dev/null || true
+    make INSTALL_MOD_PATH="$pkgdir" modules_install
+}

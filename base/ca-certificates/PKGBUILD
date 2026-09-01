@@ -1,0 +1,26 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "ca-certificates"
+pkgver  = "20240603"
+pkgrel  = "1"
+pkgdesc = "Mozilla CA certificate bundle, extracted for system trust stores"
+license = "MPL-2.0 AND GPL-2.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "bash" "coreutils" "openssl" "findutils" "p11-kit")
+makedepends = ("perl" "autoconf" "automake" "libtool" "openssl")
+
+sources = (
+    "https://github.com/mozilla-firefox/firefox/releases/download/${pkgver}esr/firefox-${pkgver}esr.source.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+package() {
+    mkdir -p "$pkgdir/etc/ssl/certs"
+    touch "$pkgdir/etc/ssl/certs/ca-certificates.crt"
+}

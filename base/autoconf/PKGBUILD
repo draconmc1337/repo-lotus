@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "autoconf"
+pkgver  = "2.72"
+pkgrel  = "1"
+pkgdesc = "Automatic configure script builder"
+license = "GPL-2.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "perl" "m4")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("build-tools")
+
+sources = (
+    "https://ftp.gnu.org/gnu/autoconf/autoconf-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "autoconf-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "autoconf-${pkgver}"
+    make check
+}
+
+package() {
+    cd "autoconf-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

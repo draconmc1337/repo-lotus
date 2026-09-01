@@ -1,0 +1,41 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "attr"
+pkgver  = "2.5.2"
+pkgrel  = "1"
+pkgdesc = "Extended attribute (xattr) support utilities for the filesystem"
+license = "LGPL-2.1-or-later"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils" "gettext")
+groups      = ("toolchain")
+
+sources = (
+    "https://download.savannah.gnu.org/releases/attr/attr-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "attr-${pkgver}"
+    ./configure --prefix=/usr \
+                --disable-static \
+                --libdir=/usr/lib \
+                --sysconfdir=/etc
+    make
+}
+
+check() {
+    cd "attr-${pkgver}"
+    make check
+}
+
+package() {
+    cd "attr-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

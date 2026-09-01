@@ -1,0 +1,36 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "dracut"
+pkgver  = "106"
+pkgrel  = "1"
+pkgdesc = "Event-driven initramfs generator for the Linux kernel"
+license = "GPL-2.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "bash" "util-linux" "kmod" "cpio" "findutils")
+makedepends = ("gcc" "make" "binutils" "asciidoc" "bash" "pkgconf")
+
+backup = (
+    "etc/dracut.conf"
+)
+
+sources = (
+    "https://github.com/dracutdevs/dracut/releases/download/${pkgver}/dracut-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "dracut-${pkgver}"
+    ./configure --prefix=/usr --sysconfdir=/etc
+    make
+}
+
+package() {
+    cd "dracut-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

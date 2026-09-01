@@ -1,0 +1,33 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "busybox"
+pkgver  = "1.38.0"
+pkgrel  = "1"
+pkgdesc = "Swiss-army knife of embedded Linux: many UNIX utilities in a single small binary"
+license = "GPL-2.0-only"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils" "perl" "patch" "bc")
+groups      = ("toolchain")
+
+sources = (
+    "https://busybox.net/downloads/busybox-${pkgver}.tar.bz2"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "busybox-${pkgver}"
+    make defconfig
+    make -j"$(nproc)"
+}
+
+package() {
+    cd "busybox-${pkgver}"
+    make CONFIG_PREFIX="$pkgdir" install
+}

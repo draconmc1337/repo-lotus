@@ -1,0 +1,48 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "binutils"
+pkgver  = "2.45"
+pkgrel  = "1"
+pkgdesc = "GNU binary utilities: ld, as, ar, objdump and related tools"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "linux" "texinfo")
+groups      = ("toolchain")
+
+sources = (
+    "https://sourceware.org/pub/binutils/releases/binutils-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "binutils-${pkgver}"
+    mkdir -p build && cd build
+    ../configure --prefix=/usr       \
+                 --sysconfdir=/etc   \
+                 --enable-gold       \
+                 --enable-ld=default \
+                 --enable-plugins    \
+                 --enable-shared     \
+                 --disable-werror    \
+                 --with-system-zlib
+    make tooldir=/usr
+}
+
+check() {
+    cd "binutils-${pkgver}/build"
+    make -k check
+}
+
+package() {
+    cd "binutils-${pkgver}/build"
+    make tooldir=/usr DESTDIR="$pkgdir" install
+    rm -f "$pkgdir/usr/lib/ldscripts/elf32*.xbn" \
+          "$pkgdir/usr/lib/ldscripts/elf64*.xbn"
+}

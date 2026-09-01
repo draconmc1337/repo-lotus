@@ -1,0 +1,46 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "ncurses"
+pkgver  = "6.5"
+pkgrel  = "1"
+pkgdesc = "Terminal-independent character-screen handling library"
+license = "MIT"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("toolchain")
+
+sources = (
+    "https://invisible-mirror.net/archives/ncurses/ncurses-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "ncurses-${pkgver}"
+    ./configure --prefix=/usr          \
+                --mandir=/usr/share/man \
+                --with-shared          \
+                --without-debug        \
+                --without-normal       \
+                --with-cxx-shared      \
+                --enable-pc-files      \
+                --enable-widec         \
+                --with-pkg-config-libdir=/usr/lib/pkgconfig
+    make
+}
+
+package() {
+    cd "ncurses-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    for lib in ncurses ncurses++ form menu panel; do
+        ln -s lib${lib}w.so "$pkgdir/usr/lib/lib${lib}.so"
+        ln -s lib${lib}w.a  "$pkgdir/usr/lib/lib${lib}.a"
+    done
+    ln -s libncurses.so "$pkgdir/usr/lib/libcurses.so"
+}

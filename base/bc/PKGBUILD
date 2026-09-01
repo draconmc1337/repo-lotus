@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "bc"
+pkgver  = "1.08.2"
+pkgrel  = "1"
+pkgdesc = "Arbitrary-precision numeric processing language and calculator"
+license = "GPL-2.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "readline")
+makedepends = ("gcc" "make" "binutils" "autoconf" "automake" "libtool")
+groups      = ("toolchain")
+
+sources = (
+    "https://github.com/gavinhoward/bc/releases/download/${pkgver}/bc-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "bc-${pkgver}"
+    CC=gcc ./configure --prefix=/usr -G -O3 -r
+    make
+}
+
+check() {
+    cd "bc-${pkgver}"
+    make test
+}
+
+package() {
+    cd "bc-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

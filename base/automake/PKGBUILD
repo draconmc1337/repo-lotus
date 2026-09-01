@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "automake"
+pkgver  = "1.18"
+pkgrel  = "1"
+pkgdesc = "GNU tool for automatically generating Makefiles from templates"
+license = "GPL-2.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "perl" "autoconf")
+makedepends = ("gcc" "make" "binutils" "autoconf")
+groups      = ("build-tools")
+
+sources = (
+    "https://ftp.gnu.org/gnu/automake/automake-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "automake-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "automake-${pkgver}"
+    make check
+}
+
+package() {
+    cd "automake-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

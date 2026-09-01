@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "skalibs"
+pkgver  = "2.14.4.0"
+pkgrel  = "1"
+pkgdesc = "General-purpose C library used by skarnet.org software"
+license = "ISC"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("init")
+
+sources = (
+    "https://skarnet.com/software/skalibs/skalibs-${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "skalibs-${pkgver}"
+    ./configure --prefix=/usr --libdir=/usr/lib
+    make
+}
+
+check() {
+    cd "skalibs-${pkgver}"
+    make check
+}
+
+package() {
+    cd "skalibs-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

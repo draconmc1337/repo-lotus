@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "dinit"
+pkgver  = "0.20.0"
+pkgrel  = "1"
+pkgdesc = "Dependency-based init system and service manager"
+license = "BSD-2-Clause"
+pkgtype = "source"
+
+depends     = ("musl" "skalibs")
+makedepends = ("gcc" "g++" "make" "binutils" "pkgconf")
+groups      = ("init")
+
+sources = (
+    "https://github.com/davmac314/dinit/releases/download/v${pkgver}/dinit-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "dinit-${pkgver}"
+    ./configure --prefix=/usr --libdir=/usr/lib
+    make
+}
+
+check() {
+    cd "dinit-${pkgver}"
+    make check
+}
+
+package() {
+    cd "dinit-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

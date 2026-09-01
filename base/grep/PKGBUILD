@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "grep"
+pkgver  = "3.12"
+pkgrel  = "1"
+pkgdesc = "GNU grep: print lines matching a pattern"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "pcre2")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake")
+groups      = ("toolchain")
+
+sources = (
+    "https://ftp.gnu.org/gnu/grep/grep-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "grep-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "grep-${pkgver}"
+    make check
+}
+
+package() {
+    cd "grep-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

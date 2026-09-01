@@ -1,0 +1,41 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "pkgconf"
+pkgver  = "2.4.3"
+pkgrel  = "1"
+pkgdesc = "Drop-in replacement for pkg-config: compiler/linker flag discovery"
+license = "ISC"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils" "autoconf" "automake" "libtool")
+groups      = ("build-tools")
+
+sources = (
+    "https://distfiles.ariadne.space/pkgconf/pkgconf-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "pkgconf-${pkgver}"
+    ./configure --prefix=/usr \
+                --disable-static \
+                --with-pkg-config-dir=/usr/lib/pkgconfig:/usr/share/pkgconfig
+    make
+}
+
+check() {
+    cd "pkgconf-${pkgver}"
+    make check
+}
+
+package() {
+    cd "pkgconf-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    ln -s pkgconf "$pkgdir/usr/bin/pkg-config"
+}

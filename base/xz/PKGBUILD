@@ -1,0 +1,40 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "xz"
+pkgver  = "5.8.2"
+pkgrel  = "1"
+pkgdesc = "XZ format compression library and command-line tools"
+license = "LGPL-2.1-or-later"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake" "libtool")
+groups      = ("toolchain")
+
+sources = (
+    "https://github.com/xz-mirror/xz/releases/download/v${pkgver}/xz-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "xz-${pkgver}"
+    ./configure --prefix=/usr \
+                --disable-static \
+                --docdir=/usr/share/doc/xz-${pkgver}
+    make
+}
+
+check() {
+    cd "xz-${pkgver}"
+    make check
+}
+
+package() {
+    cd "xz-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

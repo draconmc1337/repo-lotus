@@ -1,0 +1,40 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "acl"
+pkgver  = "2.3.2"
+pkgrel  = "1"
+pkgdesc = "Access Control Lists: utilities for administering and querying file ACLs"
+license = "LGPL-2.1-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "attr")
+makedepends = ("gcc" "make" "binutils" "gettext")
+groups      = ("toolchain")
+
+sources = (
+    "https://download.savannah.gnu.org/releases/acl/acl-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "acl-${pkgver}"
+    ./configure --prefix=/usr \
+                --disable-static \
+                --libdir=/usr/lib
+    make
+}
+
+check() {
+    cd "acl-${pkgver}"
+    make check
+}
+
+package() {
+    cd "acl-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

@@ -1,0 +1,36 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "nano"
+pkgver  = "8.4"
+pkgrel  = "1"
+pkgdesc = "Small, friendly GNU text editor inspired by Pico"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "ncurses" "file" "zstd")
+makedepends = ("gcc" "make" "binutils" "gettext" "autoconf" "automake" "libtool" "pkgconf")
+groups      = ("editors")
+
+sources = (
+    "https://www.nano-editor.org/dist/v${pkgver%%.*}/nano-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "nano-${pkgver}"
+    ./configure --prefix=/usr     \
+                --sysconfdir=/etc \
+                --enable-utf8     \
+                --enable-nanorc
+    make
+}
+
+package() {
+    cd "nano-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

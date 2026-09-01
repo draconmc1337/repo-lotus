@@ -1,0 +1,38 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "m4"
+pkgver  = "1.4.20"
+pkgrel  = "1"
+pkgdesc = "GNU macro processor used as a build tool by autoconf"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "libsigsegv")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("build-tools")
+
+sources = (
+    "https://ftp.gnu.org/gnu/m4/m4-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "m4-${pkgver}"
+    ./configure --prefix=/usr
+    make
+}
+
+check() {
+    cd "m4-${pkgver}"
+    make check
+}
+
+package() {
+    cd "m4-${pkgver}"
+    make DESTDIR="$pkgdir" install
+}

@@ -1,0 +1,50 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "vim"
+pkgver  = "9.1.1750"
+pkgrel  = "1"
+pkgdesc = "Vi text editor with optional GTK3 GUI"
+license = "Vim"
+pkgtype = "source"
+
+depends     = ("musl" "ncurses" "acl" "attr")
+makedepends = ("gcc" "make" "binutils" "gettext" "pkgconf")
+groups      = ("editors")
+
+sources = (
+    "https://github.com/vim/vim/archive/refs/tags/v${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "vim-${pkgver}"
+    ./configure --prefix=/usr                    \
+                --with-features=huge              \
+                --enable-acl                      \
+                --with-xattr=no                     \
+                --enable-gui=gtk3                  \
+                --enable-multibyte                 \
+                --enable-python3interp=dynamic     \
+                --enable-luainterp=dynamic         \
+                --enable-rubyinterp=dynamic        \
+                --enable-perlinterp=dynamic        \
+                --enable-tclinterp=dynamic         \
+                --enable-cscope                    \
+                --disable-gpm                      \
+                --disable-nls                      \
+                --disable-selinux                  \
+                --disable-smack                    \
+                --disable-sysmouse
+    make
+}
+
+package() {
+    cd "vim-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    ln -s vim "$pkgdir/usr/bin/vi"
+}

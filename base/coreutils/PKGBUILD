@@ -1,0 +1,42 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "coreutils"
+pkgver  = "9.7"
+pkgrel  = "1"
+pkgdesc = "GNU core utilities: ls, cat, cp, mv, rm and basic file/shell tools"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "acl" "attr" "gmp" "openssl")
+makedepends = ("gcc" "make" "binutils" "perl" "patch")
+groups      = ("toolchain")
+
+sources = (
+    "https://ftp.gnu.org/gnu/coreutils/coreutils-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "coreutils-${pkgver}"
+    ./configure --prefix=/usr                 \
+                --enable-install-program=hostname \
+                --enable-no-install-program=kill,uptime
+    make
+}
+
+check() {
+    cd "coreutils-${pkgver}"
+    make check
+}
+
+package() {
+    cd "coreutils-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    mkdir -p "$pkgdir/usr/sbin"
+    mv "$pkgdir/usr/bin/chroot" "$pkgdir/usr/sbin/chroot"
+}

@@ -1,0 +1,45 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "gettext"
+pkgver  = "0.22.5"
+pkgrel  = "1"
+pkgdesc = "GNU internationalization (i18n) and localization (l10n) library"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "ncurses" "libunistring" "libxml2")
+makedepends = ("gcc" "make" "binutils" "autoconf" "automake" "libtool" "tar")
+groups      = ("build-tools")
+
+sources = (
+    "https://ftp.gnu.org/gnu/gettext/gettext-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "gettext-${pkgver}"
+    ./configure --prefix=/usr \
+                --disable-static \
+                --enable-threads \
+                --with-included-regex \
+                --with-included-libxml \
+                --with-included-libunistring \
+                --without-emacs
+    make
+}
+
+check() {
+    cd "gettext-${pkgver}"
+    make check
+}
+
+package() {
+    cd "gettext-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    chmod -v 0755 "$pkgdir/usr/lib/preloadable_libintl.so"
+}

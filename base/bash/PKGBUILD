@@ -1,0 +1,42 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "bash"
+pkgver  = "5.3"
+pkgrel  = "1"
+pkgdesc = "GNU Bourne-Again Shell"
+license = "GPL-3.0-or-later"
+pkgtype = "source"
+
+depends     = ("musl" "ncurses")
+makedepends = ("gcc" "make" "binutils")
+groups      = ("toolchain")
+
+sources = (
+    "https://ftp.gnu.org/gnu/bash/bash-${pkgver}.tar.xz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "bash-${pkgver}"
+    ./configure --prefix=/usr                       \
+                --docdir=/usr/share/doc/bash-${pkgver} \
+                --without-bash-malloc               \
+                --with-installed-readline
+    make
+}
+
+check() {
+    cd "bash-${pkgver}"
+    make check
+}
+
+package() {
+    cd "bash-${pkgver}"
+    make DESTDIR="$pkgdir" install
+    ln -s bash "$pkgdir/usr/bin/sh"
+}

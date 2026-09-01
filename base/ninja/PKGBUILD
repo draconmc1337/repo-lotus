@@ -1,0 +1,39 @@
+# Lotus Package Definition File (LPDF v1)
+# Filename: PKGBUILD
+# Encoding: UTF-8
+
+pkgname = "ninja"
+pkgver  = "1.13.1"
+pkgrel  = "1"
+pkgdesc = "Small build system focused on speed, designed for high-frequency incremental builds"
+license = "Apache-2.0"
+pkgtype = "source"
+
+depends     = ("musl")
+makedepends = ("gcc" "g++" "make" "binutils" "python3")
+groups      = ("build-tools")
+
+sources = (
+    "https://github.com/ninja-build/ninja/archive/refs/tags/v${pkgver}.tar.gz"
+)
+
+checksums = (
+    "sha256:PLACEHOLDER_VERIFY_BEFORE_MERGE"
+)
+
+build() {
+    cd "ninja-${pkgver}"
+    python3 configure.py --bootstrap --verbose
+}
+
+check() {
+    cd "ninja-${pkgver}"
+    python3 ninja_test.py
+}
+
+package() {
+    cd "ninja-${pkgver}"
+    install -Dm755 ninja "$pkgdir/usr/bin/ninja"
+    install -Dm644 doc/manual.asciidoc "$pkgdir/usr/share/doc/ninja/manual.asciidoc"
+    install -Dm644 COPYING "$pkgdir/usr/share/licenses/ninja/COPYING"
+}
